@@ -1,27 +1,26 @@
+<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ตะลุยอาณาจักรเรขาคณิต ป.1 - ทบทวนก่อนสอบ บทที่ 9</title>
+  <title>ตะลุยอวกาศเรขาคณิต ป.1 - ทบทวนก่อนสอบ บทที่ 9</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #FFF6E5 0%, #E3F6FF 50%, #F3E8FF 100%);
-      --card-bg: #FFFFFF;
+      --space-bg: radial-gradient(ellipse at top, #1E1B4B 0%, #0F172A 55%, #050814 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
       --primary: #FF7A59;
       --primary-dark: #E05A3A;
       --secondary: #38BDF8;
       --secondary-dark: #0284C7;
       --success: #22C55E;
-      --success-dark: #16A34A;
       --warning: #FBBF24;
       --danger: #EF4444;
-      --purple: #A855F7;
       --text: #1E293B;
       --text-muted: #64748B;
-      --shadow: 0 10px 25px rgba(30, 41, 59, 0.1);
+      --holo-shadow: 0 0 32px rgba(56, 189, 248, 0.28), 0 12px 28px rgba(0, 0, 0, 0.45);
       --radius: 24px;
     }
 
@@ -35,34 +34,111 @@
       margin: 0;
       padding: 0;
       font-family: 'Mali', 'Sarabun', 'Tahoma', sans-serif;
-      background: var(--bg-gradient);
+      background: var(--space-bg);
       min-height: 100vh;
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Floating decorative shapes */
+    /* === SPACE BACKGROUND LAYERS === */
+    .space-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Glowing Nebulas */
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.42;
+      animation: nebulaDrift 16s ease-in-out infinite alternate;
+    }
+    .nebula-1 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #7C3AED, transparent 70%);
+      top: -100px; left: -120px;
+    }
+    .nebula-2 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #0284C7, transparent 70%);
+      bottom: -120px; right: -100px;
+      animation-delay: -6s;
+    }
+    .nebula-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #DB2777, transparent 70%);
+      top: 40%; right: 15%;
+      opacity: 0.25;
+      animation-delay: -10s;
+    }
+    @keyframes nebulaDrift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(30px, 25px) scale(1.12); }
+    }
+
+    /* Twinkling Stars */
+    .star-dot {
+      position: absolute;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #FFFFFF;
+      animation: twinkle linear infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Shooting Stars */
+    .shooting-star {
+      position: absolute;
+      width: 110px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), #7DD3FC, #FFFFFF);
+      border-radius: 99px;
+      opacity: 0;
+      transform: rotate(-28deg);
+      animation: shoot 7s ease-in-out infinite;
+    }
+    .shooting-star.s2 {
+      animation-delay: 3.5s;
+    }
+    @keyframes shoot {
+      0% { transform: translate(0, 0) rotate(-28deg); opacity: 0; }
+      5% { opacity: 1; }
+      20% { transform: translate(-420px, 230px) rotate(-28deg); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Floating Space Objects (Planets, Rockets, UFOs) */
     .bg-decor {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
-      opacity: 0.25;
     }
-    .bg-decor span {
+    .space-obj {
       position: absolute;
-      font-size: 2.5rem;
-      animation: float 8s infinite ease-in-out;
+      font-size: 2.6rem;
+      filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.55));
+      animation: floatSpace 9s infinite ease-in-out;
+      opacity: 0.85;
     }
-    @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(12deg); }
+    @keyframes floatSpace {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-22px) rotate(8deg); }
     }
 
+    /* === MAIN CONTAINER === */
     .app-container {
       width: 100%;
       max-width: 820px;
@@ -74,18 +150,20 @@
       flex-direction: column;
     }
 
-    /* Header Bar */
+    /* Space HUD Header Bar */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(56, 189, 248, 0.45);
       padding: 10px 16px;
       border-radius: 50px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
       margin-bottom: 16px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -94,7 +172,8 @@
       gap: 8px;
       font-weight: 700;
       font-size: 1.05rem;
-      color: var(--primary-dark);
+      color: #E0F2FE;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
     }
 
     .top-controls {
@@ -104,24 +183,29 @@
     }
 
     .icon-btn {
-      border: none;
-      background: #F1F5F9;
-      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #E2E8F0;
       border-radius: 50px;
       padding: 8px 14px;
       font-family: inherit;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
-      transition: transform 0.15s, background 0.15s;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
     }
     .icon-btn:active { transform: scale(0.94); }
-    .icon-btn.active { background: #DBEAFE; color: #1D4ED8; }
+    .icon-btn.active {
+      background: linear-gradient(135deg, #0284C7, #2563EB);
+      border-color: #7DD3FC;
+      color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
 
-    /* Cards & Screens */
+    /* Screens & Holo Cards */
     .screen {
       display: none;
       flex: 1;
@@ -139,8 +223,9 @@
       background: var(--card-bg);
       border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow);
-      border: 4px solid #FFFFFF;
+      box-shadow: var(--holo-shadow);
+      border: 3px solid #7DD3FC;
+      position: relative;
     }
 
     /* Home Screen */
@@ -148,22 +233,33 @@
       text-align: center;
       margin-bottom: 18px;
     }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #1E1B4B, #4338CA);
+      color: #FDE047;
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 10px rgba(30, 27, 75, 0.25);
+    }
     .hero h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.5rem, 4.5vw, 2.2rem);
-      color: #EA580C;
-      text-shadow: 2px 2px 0 #FED7AA;
+      font-size: clamp(1.45rem, 4.5vw, 2.15rem);
+      color: #1E1B4B;
+      text-shadow: 2px 2px 0 #BAE6FD;
     }
     .hero p {
       margin: 0;
-      color: var(--text-muted);
+      color: #475569;
       font-size: 1rem;
       font-weight: 600;
     }
 
     .student-box {
-      background: #FFFBEB;
-      border: 3px dashed #FCD34D;
+      background: linear-gradient(135deg, #EFF6FF, #F5F3FF);
+      border: 3px dashed #818CF8;
       border-radius: 20px;
       padding: 14px 18px;
       display: flex;
@@ -175,7 +271,7 @@
     }
     .student-box label {
       font-weight: 700;
-      color: #B45309;
+      color: #3730A3;
     }
     .student-box input {
       font-family: inherit;
@@ -183,13 +279,14 @@
       font-weight: 600;
       padding: 8px 14px;
       border-radius: 14px;
-      border: 2px solid #FBBF24;
+      border: 2px solid #6366F1;
       outline: none;
-      width: 220px;
+      width: 225px;
       text-align: center;
       color: var(--text);
+      background: white;
     }
-    .student-box input:focus { border-color: var(--primary); }
+    .student-box input:focus { border-color: #0284C7; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
 
     .menu-grid {
       display: grid;
@@ -198,7 +295,7 @@
     }
 
     .level-btn {
-      border: none;
+      border: 2px solid rgba(255,255,255,0.4);
       border-radius: 22px;
       padding: 18px;
       text-align: left;
@@ -211,15 +308,15 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      box-shadow: 0 6px 0 rgba(0,0,0,0.18);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.35), 0 10px 20px rgba(0,0,0,0.12);
     }
     .level-btn:active {
       transform: translateY(4px);
-      box-shadow: 0 2px 0 rgba(0,0,0,0.18);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.35);
     }
     .level-btn .lvl-icon {
-      font-size: 2.6rem;
-      background: rgba(255,255,255,0.25);
+      font-size: 2.5rem;
+      background: rgba(255,255,255,0.22);
       width: 64px;
       height: 64px;
       border-radius: 18px;
@@ -227,10 +324,11 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      backdrop-filter: blur(4px);
     }
     .level-btn .lvl-info h3 {
       margin: 0 0 4px;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
     }
     .level-btn .lvl-info p {
       margin: 0;
@@ -243,16 +341,36 @@
       top: 10px;
       right: 14px;
       font-size: 0.95rem;
-      background: rgba(0,0,0,0.18);
+      background: rgba(15, 23, 42, 0.35);
       padding: 2px 8px;
       border-radius: 20px;
     }
 
-    .btn-study { background: linear-gradient(135deg, #8B5CF6, #6D28D9); grid-column: 1 / -1; }
-    .btn-lvl1 { background: linear-gradient(135deg, #38BDF8, #0284C7); }
-    .btn-lvl2 { background: linear-gradient(135deg, #34D399, #059669); }
-    .btn-lvl3 { background: linear-gradient(135deg, #F472B6, #DB2777); }
-    .btn-exam { background: linear-gradient(135deg, #FB923C, #EA580C); }
+    /* Cosmic Gradients for Planets/Missions */
+    .btn-study { background: linear-gradient(135deg, #4F46E5, #7C3AED); grid-column: 1 / -1; }
+    .btn-lvl1 { background: linear-gradient(135deg, #0EA5E9, #2563EB); }
+    .btn-lvl2 { background: linear-gradient(135deg, #10B981, #047857); }
+    .btn-lvl3 { background: linear-gradient(135deg, #EC4899, #9333EA); }
+    .btn-exam { background: linear-gradient(135deg, #F59E0B, #EA580C); }
+
+    /* Creator Credit Banner */
+    .creator-credit {
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #0F172A, #1E1B4B);
+      border: 2px solid #38BDF8;
+      border-radius: 18px;
+      text-align: center;
+      color: #7DD3FC;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.5;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+    }
+    .creator-credit span {
+      display: inline-block;
+      color: #FDE047;
+    }
 
     /* Study Screen */
     .study-tabs {
@@ -263,7 +381,7 @@
       justify-content: center;
     }
     .tab-btn {
-      border: 2px solid #E2E8F0;
+      border: 2px solid #CBD5E1;
       background: white;
       padding: 10px 18px;
       border-radius: 50px;
@@ -274,8 +392,8 @@
       color: var(--text-muted);
     }
     .tab-btn.active {
-      background: var(--secondary);
-      border-color: var(--secondary-dark);
+      background: linear-gradient(135deg, #0EA5E9, #2563EB);
+      border-color: #0369A1;
       color: white;
     }
 
@@ -317,34 +435,36 @@
     }
     .progress-wrap {
       flex: 1;
-      background: #E2E8F0;
-      height: 18px;
+      background: rgba(15, 23, 42, 0.75);
+      height: 20px;
       border-radius: 20px;
       overflow: hidden;
-      border: 2px solid #FFFFFF;
+      border: 2px solid rgba(125, 211, 252, 0.5);
     }
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #4ADE80, #22C55E);
+      background: linear-gradient(90deg, #38BDF8, #4ADE80);
       border-radius: 20px;
       transition: width 0.35s ease;
     }
     .q-counter {
       font-weight: 700;
       font-size: 1rem;
-      color: #334155;
-      background: white;
+      color: #FFFFFF;
+      background: rgba(15, 23, 42, 0.82);
+      border: 2px solid rgba(125, 211, 252, 0.5);
       padding: 6px 14px;
       border-radius: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
     }
 
     .question-card {
-      background: white;
+      background: var(--card-bg);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--holo-shadow);
+      border: 3px solid #7DD3FC;
       text-align: center;
       margin-bottom: 16px;
     }
@@ -384,7 +504,7 @@
 
     .visual-stage {
       background: #F8FAFC;
-      border: 3px solid #E2E8F0;
+      border: 3px solid #CBD5E1;
       border-radius: 20px;
       padding: 16px;
       min-height: 145px;
@@ -429,8 +549,8 @@
     }
 
     .option-btn {
-      border: 3px solid #CBD5E1;
-      background: white;
+      border: 3px solid #93C5FD;
+      background: rgba(255, 255, 255, 0.96);
       border-radius: 20px;
       padding: 14px 12px;
       font-family: inherit;
@@ -444,16 +564,16 @@
       justify-content: center;
       gap: 8px;
       min-height: 92px;
-      box-shadow: 0 5px 0 #CBD5E1;
+      box-shadow: 0 5px 0 #38BDF8, 0 8px 18px rgba(0,0,0,0.22);
       transition: transform 0.12s, border-color 0.12s, background 0.12s;
     }
     .option-btn:hover:not(:disabled) {
-      border-color: var(--secondary);
-      background: #F0F9FF;
+      border-color: #0284C7;
+      background: #EFF6FF;
     }
     .option-btn:active:not(:disabled) {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 #CBD5E1;
+      box-shadow: 0 1px 0 #38BDF8;
     }
     .option-btn:disabled { cursor: default; }
 
@@ -487,6 +607,7 @@
       gap: 12px;
       flex-wrap: wrap;
       animation: fadeIn 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
     }
     .feedback-box.show { display: flex; }
     .feedback-box.is-correct { background: #DCFCE7; border: 3px solid #22C55E; color: #14532D; }
@@ -496,7 +617,7 @@
 
     .next-btn {
       border: none;
-      background: var(--primary);
+      background: linear-gradient(135deg, #F97316, #EA580C);
       color: white;
       font-family: inherit;
       font-size: 1.08rem;
@@ -504,19 +625,19 @@
       padding: 12px 24px;
       border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--primary-dark);
+      box-shadow: 0 4px 0 #9A3412;
       margin-left: auto;
     }
-    .next-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-dark); }
+    .next-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9A3412; }
 
     /* Result / Certificate Screen */
     .cert-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
       border: 6px solid #FBBF24;
       border-radius: 28px;
       padding: 26px 20px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: 0 0 40px rgba(251, 191, 36, 0.35), 0 15px 35px rgba(0,0,0,0.4);
       position: relative;
     }
     .cert-badge {
@@ -525,8 +646,8 @@
     }
     .cert-title {
       margin: 0;
-      font-size: 1.6rem;
-      color: #B45309;
+      font-size: 1.55rem;
+      color: #1E1B4B;
     }
     .cert-name {
       font-size: 1.5rem;
@@ -535,6 +656,7 @@
       margin: 8px 0;
       padding: 6px 18px;
       background: #E0F2FE;
+      border: 2px solid #7DD3FC;
       display: inline-block;
       border-radius: 50px;
     }
@@ -558,9 +680,18 @@
     }
     .topic-pill {
       background: white;
-      border: 2px solid #E2E8F0;
+      border: 2px solid #CBD5E1;
       border-radius: 16px;
       padding: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .cert-creator {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #1E1B4B;
+      color: #FDE047;
+      border-radius: 14px;
       font-size: 0.9rem;
       font-weight: 700;
     }
@@ -580,9 +711,9 @@
       font-weight: 700;
       cursor: pointer;
       color: white;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.25);
     }
-    .action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+    .action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.25); }
 
     .confetti-piece {
       position: fixed;
@@ -599,22 +730,33 @@
   </style>
 </head>
 <body>
+  <!-- Deep Space Sky, Nebulas, Stars & Shooting Stars -->
+  <div class="space-layer" id="spaceLayer">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div class="shooting-star" style="top:12%; left:85%;"></div>
+    <div class="shooting-star s2" style="top:35%; left:95%;"></div>
+  </div>
+
+  <!-- Floating Space Objects -->
   <div class="bg-decor">
-    <span style="top:8%; left:6%; animation-delay:0s;">🔺</span>
-    <span style="top:18%; right:8%; animation-delay:1.5s;">🟣</span>
-    <span style="bottom:15%; left:10%; animation-delay:3s;">🟦</span>
-    <span style="bottom:10%; right:12%; animation-delay:2s;">⭐</span>
+    <span class="space-obj" style="top:7%; left:4%; animation-delay:0s;">🪐</span>
+    <span class="space-obj" style="top:14%; right:5%; animation-delay:1.5s;">🚀</span>
+    <span class="space-obj" style="bottom:14%; left:5%; animation-delay:3s;">🛸</span>
+    <span class="space-obj" style="bottom:9%; right:6%; animation-delay:2s;">🌙</span>
+    <span class="space-obj" style="top:52%; left:2%; font-size:2rem; animation-delay:4s;">☄️</span>
   </div>
 
   <div class="app-container">
-    <!-- Top Navigation Bar -->
+    <!-- Top Space HUD Navigation Bar -->
     <div class="top-bar">
       <div class="brand">
-        <span>📐</span>
-        <span>เรขาคณิต ป.1 (บทที่ 9)</span>
+        <span>🚀</span>
+        <span>ภารกิจอวกาศ: เรขาคณิต ป.1</span>
       </div>
       <div class="top-controls">
-        <button id="homeNavBtn" class="icon-btn" onclick="goHome()" style="display:none;">🏠 หน้าแรก</button>
+        <button id="homeNavBtn" class="icon-btn" onclick="goHome()" style="display:none;">🏠 ยานแม่</button>
         <button id="autoVoiceBtn" class="icon-btn active" onclick="toggleAutoVoice()" title="อ่านโจทย์อัตโนมัติ">🗣️ อ่านโจทย์: เปิด</button>
         <button id="sfxBtn" class="icon-btn active" onclick="toggleSfx()" title="เสียงเอฟเฟกต์">🔊 เสียง</button>
       </div>
@@ -624,59 +766,65 @@
     <section id="homeScreen" class="screen active">
       <div class="card">
         <div class="hero">
-          <h1>🚀 ตะลุยอาณาจักรเรขาคณิต</h1>
-          <p>ทบทวนก่อนสอบเก็บคะแนน คณิตศาสตร์ ป.1 บทที่ 9</p>
+          <div class="hero-badge">🌌 SPACE MATH MISSION • บทที่ 9</div>
+          <h1>🚀 ตะลุยอวกาศ อาณาจักรเรขาคณิต</h1>
+          <p>ทบทวนก่อนสอบเก็บคะแนน คณิตศาสตร์ ชั้นประถมศึกษาปีที่ 1</p>
         </div>
 
         <div class="student-box">
-          <label for="studentName">🎒 ชื่อของหนู:</label>
+          <label for="studentName">👩‍🚀 ชื่อนักบินอวกาศ:</label>
           <input type="text" id="studentName" placeholder="พิมพ์ชื่อเล่น หรือ ชื่อ-สกุล" maxlength="30" />
         </div>
 
         <div class="menu-grid">
           <button class="level-btn btn-study" onclick="openStudy()">
-            <div class="lvl-icon">📖</div>
+            <div class="lvl-icon">🛰️</div>
             <div class="lvl-info">
-              <h3>ห้องทบทวนความรู้ 1 นาที (กดฟังเสียงได้!)</h3>
-              <p>ดูภาพและรู้จัก ทรง 3 มิติ • รูป 2 มิติ • แบบรูปซ้ำ ก่อนลงสนาม</p>
+              <h3>สถานีคลังความรู้ 1 นาที (กดฟังเสียงได้!)</h3>
+              <p>ดูภาพและรู้จัก ทรง 3 มิติ • รูป 2 มิติ • แบบรูปซ้ำ ก่อนออกเดินทาง</p>
             </div>
           </button>
 
           <button class="level-btn btn-lvl1" onclick="startQuiz('3d')">
             <span class="lvl-stars" id="star-3d">☆☆☆</span>
-            <div class="lvl-icon">🧊</div>
+            <div class="lvl-icon">🪐</div>
             <div class="lvl-info">
-              <h3>ด่าน 1: นักสืบ 3 มิติ</h3>
+              <h3>ดาวเคราะห์ 1: นักสืบ 3 มิติ</h3>
               <p>ทรงสี่เหลี่ยมมุมฉาก ทรงกลม ทรงกระบอก กรวย และสิ่งของรอบตัว</p>
             </div>
           </button>
 
           <button class="level-btn btn-lvl2" onclick="startQuiz('2d')">
             <span class="lvl-stars" id="star-2d">☆☆☆</span>
-            <div class="lvl-icon">🔺</div>
+            <div class="lvl-icon">🛸</div>
             <div class="lvl-info">
-              <h3>ด่าน 2: ปรมาจารย์ 2 มิติ</h3>
+              <h3>ดาวเคราะห์ 2: ปรมาจารย์ 2 มิติ</h3>
               <p>สามเหลี่ยม สี่เหลี่ยม วงกลม วงรี นับจำนวนด้านและมุม</p>
             </div>
           </button>
 
           <button class="level-btn btn-lvl3" onclick="startQuiz('pattern')">
             <span class="lvl-stars" id="star-pattern">☆☆☆</span>
-            <div class="lvl-icon">🎨</div>
+            <div class="lvl-icon">🌠</div>
             <div class="lvl-info">
-              <h3>ด่าน 3: ถอดรหัสแบบรูปซ้ำ</h3>
+              <h3>ดาวเคราะห์ 3: ถอดรหัสแบบรูปซ้ำ</h3>
               <p>หารูปที่หายไป ตามรูปร่าง สี และขนาด</p>
             </div>
           </button>
 
           <button class="level-btn btn-exam" onclick="startQuiz('exam')">
             <span class="lvl-stars" id="star-exam">🏆</span>
-            <div class="lvl-icon">📝</div>
+            <div class="lvl-icon">☄️</div>
             <div class="lvl-info">
-              <h3>ด่าน 4: สอบจำลองเก็บคะแนน</h3>
-              <p>รวมข้อสอบ 12 ข้อ + รับใบเกียรติบัตรส่งคุณครู</p>
+              <h3>ภารกิจสุดท้าย: สอบจำลองเก็บคะแนน</h3>
+              <p>รวมข้อสอบ 12 ข้อ + รับเกียรติบัตรนักบินอวกาศส่งคุณครู</p>
             </div>
           </button>
+        </div>
+
+        <div class="creator-credit">
+          👩‍🏫 ผู้จัดทำ: <span>นางวิรัลพัชษ์ สว่างเดือน</span><br>
+          ครูผู้สอนคณิตศาสตร์ สาย MEP
         </div>
       </div>
     </section>
@@ -685,7 +833,7 @@
     <section id="studyScreen" class="screen">
       <div class="card">
         <div class="hero" style="margin-bottom:12px;">
-          <h1 style="font-size:1.5rem; color:#6D28D9; text-shadow:none;">📖 คลังความรู้ ป.1 บทที่ 9</h1>
+          <h1 style="font-size:1.5rem; color:#4338CA; text-shadow:none;">🛰️ สถานีคลังความรู้ ป.1 บทที่ 9</h1>
           <p>กดที่ภาพแต่ละอันเพื่อฟังเสียงอธิบายได้เลย!</p>
         </div>
 
@@ -731,29 +879,52 @@
     <!-- SCREEN 4: RESULT / CERTIFICATE -->
     <section id="resultScreen" class="screen">
       <div class="cert-card">
-        <div class="cert-badge" id="certBadge">🏆</div>
-        <h2 class="cert-title" id="certTitle">เกียรติบัตรคนเก่งเรขาคณิต</h2>
+        <div class="cert-badge" id="certBadge">👩‍🚀🏆</div>
+        <h2 class="cert-title" id="certTitle">เกียรติบัตรนักบินอวกาศคนเก่ง</h2>
         <div class="cert-name" id="certStudentName">น้องคนเก่ง</div>
-        <div id="certModeLabel" style="color:#64748B; font-weight:700;">ผ่านด่านสอบจำลองเก็บคะแนน</div>
+        <div id="certModeLabel" style="color:#475569; font-weight:700;">ผ่านภารกิจสอบจำลองเก็บคะแนน</div>
         <div class="cert-score" id="certScore">12 / 12 คะแนน</div>
         <div class="stars-big" id="certStars">⭐⭐⭐</div>
         <p id="certComment" style="font-weight:700; color:#334155; margin:6px 0;"></p>
 
         <div class="topic-breakdown" id="topicBreakdown"></div>
 
-        <p style="font-size:0.85rem; color:#64748B; margin-top:12px;">
+        <p style="font-size:0.85rem; color:#475569; margin-top:12px;">
           📸 ถ่ายภาพหน้าจอ (แคปหน้าจอ) นี้ส่งให้คุณครูตรวจได้เลยนะจ๊ะ!
         </p>
 
+        <div class="cert-creator">
+          ผู้จัดทำ: นางวิรัลพัชษ์ สว่างเดือน • ครูผู้สอนคณิตศาสตร์ สาย MEP
+        </div>
+
         <div class="cert-actions">
-          <button class="action-btn" style="background:var(--primary);" onclick="replayCurrent()">🔄 เล่นอีกครั้ง</button>
-          <button class="action-btn" style="background:var(--secondary-dark);" onclick="goHome()">🏠 กลับหน้าหลัก</button>
+          <button class="action-btn" style="background:var(--primary);" onclick="replayCurrent()">🔄 บินอีกครั้ง</button>
+          <button class="action-btn" style="background:var(--secondary-dark);" onclick="goHome()">🚀 กลับยานแม่</button>
         </div>
       </div>
     </section>
   </div>
 
   <script>
+    // ==========================================
+    // 0. GENERATE STARFIELD IN SPACE BACKGROUND
+    // ==========================================
+    (function createStarfield() {
+      const layer = document.getElementById('spaceLayer');
+      for (let i = 0; i < 65; i++) {
+        const star = document.createElement('div');
+        star.className = 'star-dot';
+        const size = (Math.random() * 2.8 + 1.2).toFixed(1);
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.top = (Math.random() * 100) + '%';
+        star.style.left = (Math.random() * 100) + '%';
+        star.style.animationDuration = (Math.random() * 3 + 2).toFixed(1) + 's';
+        star.style.animationDelay = (Math.random() * 4).toFixed(1) + 's';
+        layer.appendChild(star);
+      }
+    })();
+
     // ==========================================
     // 1. AUDIO & SPEECH SYSTEM (Zero External Files)
     // ==========================================
@@ -788,7 +959,7 @@
 
     function playSfx(kind) {
       if (kind === 'click') {
-        playTone(600, 0.08, 'sine', 0, 0.1);
+        playTone(620, 0.08, 'sine', 0, 0.1);
       } else if (kind === 'correct') {
         playTone(523.25, 0.12, 'triangle', 0, 0.18);
         playTone(659.25, 0.12, 'triangle', 0.09, 0.18);
@@ -830,14 +1001,10 @@
     // 2. CRISP CUSTOM SVG SHAPE & OBJECT LIBRARY
     // ==========================================
     const SVG = {
-      // --- 3D SHAPES ---
       cuboid: (size = 110) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120">
-          <!-- Front face -->
           <polygon points="18,45 78,45 78,102 18,102" fill="#38BDF8" stroke="#0369A1" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Top face -->
           <polygon points="18,45 45,22 105,22 78,45" fill="#7DD3FC" stroke="#0369A1" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Right face -->
           <polygon points="78,45 105,22 105,78 78,102" fill="#0284C7" stroke="#0369A1" stroke-width="3" stroke-linejoin="round"/>
         </svg>`,
 
@@ -881,13 +1048,11 @@
           <ellipse cx="60" cy="92" rx="38" ry="13" fill="#BE185D" fill-opacity="0.25" stroke="#831843" stroke-width="2" stroke-dasharray="4,4"/>
         </svg>`,
 
-      // --- REAL WORLD 3D OBJECTS ---
       obj_gift: (size = 115) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120">
           <polygon points="20,48 76,48 76,102 20,102" fill="#F87171" stroke="#991B1B" stroke-width="3"/>
           <polygon points="20,48 44,26 100,26 76,48" fill="#FCA5A5" stroke="#991B1B" stroke-width="3"/>
           <polygon points="76,48 100,26 100,80 76,102" fill="#DC2626" stroke="#991B1B" stroke-width="3"/>
-          <!-- Ribbon -->
           <polygon points="43,48 53,48 53,102 43,102" fill="#FDE047"/>
           <polygon points="43,48 67,26 77,26 53,48" fill="#FEF08A"/>
           <path d="M58,29 C45,12 36,24 55,32 C74,24 65,12 58,29 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
@@ -943,11 +1108,9 @@
 
       obj_icecream: (size = 115) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120">
-          <!-- Cone -->
           <polygon points="60,108 32,48 88,48" fill="#F59E0B" stroke="#92400E" stroke-width="3" stroke-linejoin="round"/>
           <line x1="42" y1="68" x2="78" y2="68" stroke="#B45309" stroke-width="2"/>
           <line x1="50" y1="86" x2="70" y2="86" stroke="#B45309" stroke-width="2"/>
-          <!-- Scoop -->
           <circle cx="60" cy="38" r="24" fill="#F472B6" stroke="#9D174D" stroke-width="3"/>
           <circle cx="52" cy="30" r="5" fill="#FCE7F3" opacity="0.8"/>
         </svg>`,
@@ -961,7 +1124,6 @@
           <circle cx="45" cy="82" r="5" fill="#38BDF8"/>
         </svg>`,
 
-      // --- 2D SHAPES ---
       triangle: (color = '#EF4444', size = 100, rotate = 0) => `
         <svg width="${size}" height="${size}" viewBox="0 0 100 100" style="transform:rotate(${rotate}deg)">
           <polygon points="50,14 88,84 12,84" fill="${color}" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
@@ -987,7 +1149,6 @@
           <ellipse cx="50" cy="50" rx="${vertical ? 23 : 42}" ry="${vertical ? 42 : 23}" fill="${color}" stroke="#1E293B" stroke-width="3.5"/>
         </svg>`,
 
-      // 2D Real-world flat outlines
       obj_pizza: (size = 110) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120">
           <polygon points="60,16 102,98 18,98" fill="#FDE047" stroke="#B45309" stroke-width="3.5" stroke-linejoin="round"/>
@@ -1019,9 +1180,7 @@
         </svg>`
     };
 
-    // Helper for Pattern items
     function renderPatternToken(token, boxSize = 54) {
-      // token format: { shape: 'triangle'|'square'|'circle'|'oval', color: '#...', size: 'lg'|'sm' }
       const s = token.size === 'sm' ? Math.round(boxSize * 0.56) : boxSize;
       if (token.shape === 'triangle') return SVG.triangle(token.color, s);
       if (token.shape === 'square') return SVG.square(token.color, s);
@@ -1069,7 +1228,7 @@
     };
 
     // ==========================================
-    // 4. QUESTION BANKS (Aligned with สสวท. ป.1 Ch.9)
+    // 4. QUESTION BANKS (สสวท. ป.1 บทที่ 9)
     // ==========================================
     const BANK_3D = [
       {
@@ -1621,7 +1780,6 @@
       showScreen('homeScreen');
     }
 
-    // Study Mode
     function openStudy() {
       playSfx('click');
       showScreen('studyScreen');
@@ -1649,7 +1807,6 @@
       speakText(STUDY_DATA[tabKey][idx].speak);
     }
 
-    // Quiz Mode
     function startQuiz(mode) {
       playSfx('click');
       currentMode = mode;
@@ -1664,7 +1821,6 @@
       } else if (mode === 'pattern') {
         currentQuestions = shuffle(BANK_PATTERN).slice(0, 8);
       } else {
-        // Exam mode: 4 from each = 12 questions
         currentQuestions = shuffle([
           ...shuffle(BANK_3D).slice(0, 4),
           ...shuffle(BANK_2D).slice(0, 4),
@@ -1779,13 +1935,13 @@
       const starStr = '⭐'.repeat(starsCount) + '☆'.repeat(3 - starsCount);
 
       const inputName = document.getElementById('studentName').value.trim();
-      const studentName = inputName || 'น้องคนเก่ง ป.1';
+      const studentName = inputName || 'นักบินอวกาศคนเก่ง ป.1';
 
       const modeNames = {
-        '3d': 'ด่าน 1: นักสืบ 3 มิติ',
-        '2d': 'ด่าน 2: ปรมาจารย์ 2 มิติ',
-        'pattern': 'ด่าน 3: ถอดรหัสแบบรูปซ้ำ',
-        'exam': 'ด่าน 4: สอบจำลองเก็บคะแนน (บทที่ 9)'
+        '3d': 'ดาวเคราะห์ 1: นักสืบ 3 มิติ',
+        '2d': 'ดาวเคราะห์ 2: ปรมาจารย์ 2 มิติ',
+        'pattern': 'ดาวเคราะห์ 3: ถอดรหัสแบบรูปซ้ำ',
+        'exam': 'ภารกิจสุดท้าย: สอบจำลองเก็บคะแนน (บทที่ 9)'
       };
 
       document.getElementById('certStudentName').textContent = studentName;
@@ -1797,10 +1953,9 @@
       if (ratio === 1) comment = 'คะแนนเต็มเลย! พร้อมสอบเก็บคะแนน 100% แน่นอน! 🏆';
       else if (ratio >= 0.8) comment = 'เก่งมากจ้า เข้าใจเรื่องเรขาคณิตดีเยี่ยมเลย!';
       else if (ratio >= 0.5) comment = 'ทำได้ดีแล้ว! ลองทบทวนเพิ่มอีกนิดได้เต็มแน่ๆ';
-      else comment = 'สู้ๆ นะคนเก่ง กดกลับไปทบทวนในห้องความรู้แล้วลองใหม่อีกรอบ!';
+      else comment = 'สู้ๆ นะคนเก่ง กดกลับไปทบทวนในสถานีคลังความรู้แล้วลองใหม่อีกรอบ!';
       document.getElementById('certComment').textContent = comment;
 
-      // Breakdown pills
       const labels = { '3d': '🧊 รูป 3 มิติ', '2d': '🔺 รูป 2 มิติ', 'pattern': '🎨 แบบรูปซ้ำ' };
       const breakdownHtml = Object.keys(topicStats)
         .filter(k => topicStats[k].t > 0)
@@ -1811,7 +1966,6 @@
         }).join('');
       document.getElementById('topicBreakdown').innerHTML = breakdownHtml;
 
-      // Save stars safely
       saveStars(currentMode, starsCount);
       if (autoVoice) {
         speakText(`ยินดีด้วยจ้า ${studentName} ได้ ${score} เต็ม ${total} คะแนน`);
@@ -1863,7 +2017,6 @@
       }
     }
 
-    // Initialize on load
     loadSavedStars();
   </script>
 </body>
